@@ -47,24 +47,24 @@ export async function GET() {
           .eq('chatbot_id', chatbot.id)
           .not('sentiment', 'is', null);
         
-        let sentimentScore = 0;
-        if (conversations && conversations.length > 0) {
-          const sentimentValues = conversations.map(c => {
-            switch (c.sentiment) {
-              case 'positive': return 1;
-              case 'neutral': return 0.5;
-              case 'negative': return 0;
-              default: return 0.5;
-            }
-          });
-          sentimentScore = sentimentValues.reduce((a: number, b: number) => a + b, 0) / sentimentValues.length;
-        }
+        // Calculate average sentiment
+        const sentimentValues = conversations
+          ?.filter(conv => conv.sentiment && conv.sentiment !== 'neutral')
+          .map(conv => {
+            if (conv.sentiment === 'positive') return 1;
+            if (conv.sentiment === 'negative') return -1;
+            return 0;
+          }) || [];
+        
+        const averageSentiment = sentimentValues.length > 0 
+          ? sentimentValues.reduce((a: number, b: number) => a + b, 0) / sentimentValues.length
+          : 0;
         
         return {
           ...chatbot,
           knowledge_base_size: knowledgeCount || 0,
           total_conversations: conversationCount || 0,
-          sentiment_score: Math.round(sentimentScore * 100)
+          sentiment_score: Math.round(averageSentiment * 100)
         };
       })
     );
@@ -252,13 +252,14 @@ export async function PUT(request: NextRequest) {
     
     const supabase = getSupabaseClient();
     
-    const updateData: any = {
-      name,
-      description,
-      industry,
-      is_active,
-      updated_at: new Date().toISOString()
-    };
+    const updateData: {
+      name?: string;
+      description?: string;
+      industry?: string;
+      is_active?: boolean;
+      deployment_url?: string;
+      status?: string;
+    } = {};
     
     // Add optional fields if provided
     if (deployment_url) updateData.deployment_url = deployment_url;

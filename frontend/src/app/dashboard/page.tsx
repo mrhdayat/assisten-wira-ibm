@@ -60,7 +60,7 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIndustry, setSelectedIndustry] = useState("all");
- 
+
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -134,7 +134,7 @@ export default function DashboardPage() {
 
       if (result.success) {
         console.log('✅ Chatbot created successfully');
-        setIsCreateDialogOpen(false);
+    setIsCreateDialogOpen(false);
         setNewChatbot({ name: "", description: "", industry: "general" });
         fetchDashboardData(); // Refresh data
       } else {
@@ -295,7 +295,7 @@ export default function DashboardPage() {
   const industries = ["all", ...Array.from(new Set(chatbots.map(c => c.industry)))];
 
   if (isLoading) {
-    return (
+  return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center">
         <div className="text-center">
           {/* Simple Loading with Chatbot Logo */}
@@ -323,6 +323,19 @@ export default function DashboardPage() {
     );
   }
 
+  const handleLogout = () => {
+		try {
+			if (typeof window !== 'undefined') {
+				localStorage.removeItem('token');
+				sessionStorage.removeItem('token');
+				document.cookie = 'token=; Max-Age=0; path=/';
+			}
+		} catch (e) {
+			console.error('Failed to clear auth tokens', e);
+		}
+		router.push('/login');
+	};
+
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       {/* Inject custom CSS */}
@@ -333,7 +346,7 @@ export default function DashboardPage() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
           <p className="text-gray-600">Kelola chatbot dan pantau performa bisnis Anda</p>
-        </div>
+          </div>
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -585,9 +598,9 @@ export default function DashboardPage() {
 
                   <div className="mt-4 pt-4 border-t border-gray-100">
                     <div className="grid grid-cols-3 gap-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm"
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
                         onClick={() => {
                           // Navigate to chat interface
                           window.location.href = `/chat/${chatbot.id}`;
@@ -595,15 +608,15 @@ export default function DashboardPage() {
                       >
                         <MessageSquare className="h-4 w-4 mr-1" />
                         Test
-                      </Button>
-                      <Button 
-                        variant="outline" 
-                        size="sm"
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
                         onClick={() => startEdit(chatbot)}
-                      >
-                        <Edit3 className="h-4 w-4 mr-1" />
-                        Edit
-                      </Button>
+                          >
+                            <Edit3 className="h-4 w-4 mr-1" />
+                            Edit
+                          </Button>
                       <Button 
                         variant="outline" 
                         size="sm"
@@ -615,11 +628,11 @@ export default function DashboardPage() {
                         <FileText className="h-4 w-4 mr-1" />
                         KB
                       </Button>
-                    </div>
-                    
+                        </div>
+
                     {/* Deploy Status */}
                     <div className="mt-3 pt-3 border-t border-gray-100">
-                      {chatbot.deployment_url ? (
+                        {chatbot.deployment_url ? (
                         <div className="space-y-2">
                           <div className="flex items-center justify-between text-xs">
                             <span className="text-green-600 font-medium">🟢 Deployed</span>
@@ -632,26 +645,26 @@ export default function DashboardPage() {
                             {chatbot.deployment_url}
                           </div>
                           <div className="flex gap-2">
-                            <Button 
+                                <Button 
                               variant="outline" 
-                              size="sm" 
+                                  size="sm"
                               className="flex-1 text-xs"
                               onClick={() => chatbot.deployment_url && window.open(chatbot.deployment_url, '_blank')}
-                            >
+                                >
                               <ExternalLink className="h-3 w-3 mr-1" />
                               Visit
-                            </Button>
-                            <Button 
+                                </Button>
+                                <Button 
                               variant="outline" 
-                              size="sm" 
+                                  size="sm"
                               className="flex-1 text-xs"
                               onClick={() => handleCopyUrl(chatbot.deployment_url || '', chatbot.id)}
-                            >
+                                >
                               <Copy className="h-3 w-3 mr-1" />
                               {copiedChatbotId === chatbot.id ? "Disalin!" : "Salin URL"}
-                            </Button>
-                          </div>
-                        </div>
+                                </Button>
+                              </div>
+                            </div>
                       ) : (
                         <div className="space-y-2">
                           <div className="flex items-center justify-between text-xs">
@@ -673,9 +686,9 @@ export default function DashboardPage() {
                             Deploy Now
                           </Button>
                         </div>
-                      )}
+                        )}
                     </div>
-                  </div>
+                      </div>
                     </CardContent>
                   </Card>
                 </motion.div>

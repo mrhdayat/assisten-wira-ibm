@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
         const aiResponse = await callHuggingFaceAPI(message, []);
         finalResponse = aiResponse.response;
         confidence = aiResponse.confidence;
-        sentiment = aiResponse.sentiment;
+        sentiment = aiResponse.sentiment || 'neutral';
       } catch (aiError) {
         console.error('❌ AI service failed:', aiError);
         finalResponse = 'Maaf, AI service sedang tidak tersedia. Silakan coba lagi nanti.';
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
           const aiResponse = await callHuggingFaceAPI(message, []);
           finalResponse = aiResponse.response;
           confidence = aiResponse.confidence;
-          sentiment = aiResponse.sentiment;
+          sentiment = aiResponse.sentiment || 'neutral';
         } catch (aiError) {
           console.error('❌ AI service failed:', aiError);
           finalResponse = 'Maaf, saya tidak memiliki informasi tentang hal tersebut dan AI service sedang tidak tersedia. Silakan hubungi admin untuk bantuan.';
@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
             bot_response: finalResponse,
             sentiment,
             source: responseSource,
-            knowledge_id: responseSource === 'knowledge_base' && knowledgeBaseResponse ? matchedItem?.id : null
+            knowledge_id: responseSource === 'knowledge_base' && knowledgeBaseResponse ? knowledgeBaseResponse?.id : null
           }
         ]);
       console.log('✅ Conversation saved to database');

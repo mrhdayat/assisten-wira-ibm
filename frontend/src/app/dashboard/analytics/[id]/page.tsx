@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, TrendingUp, Users, MessageSquare, Clock, ThumbsUp, ThumbsDown, AlertTriangle } from "lucide-react";
+import { ArrowLeft, TrendingUp, Users, MessageSquare, Clock, ThumbsUp, ThumbsDown, AlertTriangle, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -124,17 +124,40 @@ export default function AnalyticsPage() {
               <h1 className="text-2xl font-bold text-slate-800">Analytics Chatbot</h1>
               <p className="text-slate-600">ID: {chatbotId}</p>
             </div>
-            <div className="flex items-center gap-2">
-              {["24h", "7d", "30d", "90d"].map((range) => (
-                <Button
-                  key={range}
-                  variant={timeRange === range ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setTimeRange(range)}
-                >
-                  {range}
-                </Button>
-              ))}
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                {["24h", "7d", "30d", "90d"].map((range) => (
+                  <Button
+                    key={range}
+                    variant={timeRange === range ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setTimeRange(range)}
+                  >
+                    {range}
+                  </Button>
+                ))}
+              </div>
+              
+              {/* Logout Button */}
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  try {
+                    if (typeof window !== 'undefined') {
+                      localStorage.removeItem('token');
+                      sessionStorage.removeItem('token');
+                      document.cookie = 'token=; Max-Age=0; path=/';
+                    }
+                  } catch (e) {
+                    console.error('Failed to clear auth tokens', e);
+                  }
+                  window.location.href = '/login';
+                }}
+                className="bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border-red-200 hover:border-red-300"
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                Logout
+              </Button>
             </div>
           </div>
         </div>

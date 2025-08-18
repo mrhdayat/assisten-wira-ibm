@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, Search, Edit3, Trash2, FileText, Brain, Tag, Calendar, Eye, EyeOff } from "lucide-react";
+import { Plus, Search, Edit3, Trash2, FileText, Brain, Tag, Calendar, Eye, EyeOff, LogOut } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
 interface KnowledgeItem {
@@ -177,9 +177,32 @@ function KnowledgeBaseContent() {
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Knowledge Base</h1>
-          <p className="text-gray-600">Kelola pengetahuan yang dimiliki chatbot Anda</p>
+        <div className="mb-8 flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Knowledge Base</h1>
+            <p className="text-gray-600">Kelola pengetahuan yang dimiliki chatbot Anda</p>
+          </div>
+          
+          {/* Logout Button */}
+          <Button 
+            variant="outline" 
+            onClick={() => {
+              try {
+                if (typeof window !== 'undefined') {
+                  localStorage.removeItem('token');
+                  sessionStorage.removeItem('token');
+                  document.cookie = 'token=; Max-Age=0; path=/';
+                }
+              } catch (e) {
+                console.error('Failed to clear auth tokens', e);
+                }
+                window.location.href = '/login';
+              }}
+              className="bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border-red-200 hover:border-red-300"
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              Logout
+            </Button>
         </div>
 
         {/* Controls */}

@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, Search, Edit3, Trash2, FileText, Brain, Tag, Eye, AlertTriangle, MessageSquare, ExternalLink, Copy, Rocket } from "lucide-react";
+import { Plus, Search, Edit3, Trash2, FileText, Brain, Tag, Eye, AlertTriangle, MessageSquare, ExternalLink, Copy, Rocket, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -343,10 +343,22 @@ export default function DashboardPage() {
       
       <div className="max-w-7xl mx-auto">
       {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
-          <p className="text-gray-600">Kelola chatbot dan pantau performa bisnis Anda</p>
+        <div className="mb-8 flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
+            <p className="text-gray-600">Kelola chatbot dan pantau performa bisnis Anda</p>
           </div>
+          
+          {/* Logout Button */}
+          <Button 
+            variant="outline" 
+            onClick={handleLogout}
+            className="bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border-red-200 hover:border-red-300"
+          >
+            <LogOut className="h-4 w-4 mr-2" />
+            Logout
+          </Button>
+        </div>
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -627,7 +639,7 @@ export default function DashboardPage() {
                       >
                         <FileText className="h-4 w-4 mr-1" />
                         KB
-                      </Button>
+                          </Button>
                         </div>
 
                     {/* Deploy Status */}

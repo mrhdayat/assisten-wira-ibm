@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Save, User, Building, CreditCard, Key, Bell, Shield } from "lucide-react";
+import { ArrowLeft, Save, User, Building, CreditCard, Key, Bell, Shield, LogOut } from "lucide-react";
 import Link from "next/link";
 
 export default function SettingsPage() {
@@ -62,17 +62,40 @@ export default function SettingsPage() {
       {/* Header */}
       <header className="bg-white border-b">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center gap-4">
-            <Link href="/dashboard">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Kembali ke Dashboard
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-2xl font-bold text-slate-800">Pengaturan</h1>
-              <p className="text-slate-600">Kelola profil dan konfigurasi akun Anda</p>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Link href="/dashboard">
+                <Button variant="ghost" size="sm">
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Kembali ke Dashboard
+                </Button>
+              </Link>
+              <div>
+                <h1 className="text-2xl font-bold text-slate-800">Pengaturan</h1>
+                <p className="text-slate-600">Kelola profil dan konfigurasi akun Anda</p>
+              </div>
             </div>
+            
+            {/* Logout Button */}
+            <Button 
+              variant="outline" 
+              onClick={() => {
+                try {
+                  if (typeof window !== 'undefined') {
+                    localStorage.removeItem('token');
+                    sessionStorage.removeItem('token');
+                    document.cookie = 'token=; Max-Age=0; path=/';
+                  }
+                } catch (e) {
+                  console.error('Failed to clear auth tokens', e);
+                }
+                window.location.href = '/login';
+              }}
+              className="bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border-red-200 hover:border-red-300"
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              Logout
+            </Button>
           </div>
         </div>
       </header>

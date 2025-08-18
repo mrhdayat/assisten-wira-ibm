@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Save, Upload, Trash2, Plus, FileText, Brain, MessageSquare } from "lucide-react";
+import { ArrowLeft, Save, Upload, Trash2, Plus, FileText, Brain, MessageSquare, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 
@@ -125,10 +125,33 @@ export default function EditChatbotPage() {
                 <p className="text-slate-600">ID: {chatbotId}</p>
               </div>
             </div>
-            <Button onClick={handleSave} disabled={isLoading}>
-              <Save className="h-4 w-4 mr-2" />
-              {isLoading ? "Menyimpan..." : "Simpan Perubahan"}
-            </Button>
+            <div className="flex items-center gap-3">
+              <Button onClick={handleSave} disabled={isLoading}>
+                <Save className="h-4 w-4 mr-2" />
+                {isLoading ? "Menyimpan..." : "Simpan Perubahan"}
+              </Button>
+              
+              {/* Logout Button */}
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  try {
+                    if (typeof window !== 'undefined') {
+                      localStorage.removeItem('token');
+                      sessionStorage.removeItem('token');
+                      document.cookie = 'token=; Max-Age=0; path=/';
+                    }
+                  } catch (e) {
+                    console.error('Failed to clear auth tokens', e);
+                  }
+                  window.location.href = '/login';
+                }}
+                className="bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border-red-200 hover:border-red-300"
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                Logout
+              </Button>
+            </div>
           </div>
         </div>
       </header>
